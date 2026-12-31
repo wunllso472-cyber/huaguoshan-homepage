@@ -20,8 +20,11 @@ node server.js
 ## 后台密码
 
 - 修改：登录后台 →「设置」→「修改密码」
-- 忘记密码：在服务器上运行 `node server.js --set-password 新密码`（至少 8 位），然后重启服务
-- 全新部署时如果没有 `data/config.json`，首次启动会自动生成一个随机密码并打印在控制台；也可以用环境变量 `ADMIN_PASSWORD` 指定
+- 初始密码：由环境变量 `ADMIN_PASSWORD` 指定（不写进仓库）；首次启动时没有 `data/config.json` 就用它，没设置则随机生成并打印在控制台
+- 忘记密码，重置为初始密码：
+  - Render：在 Environment 里添加或修改 `RESET_ADMIN_PASSWORD`，值随便填一个新的（如 `2026-11-10`），保存后服务重启即生效。同一个值只生效一次，下次再重置就换个值
+  - 本地/有命令行的服务器：`ADMIN_PASSWORD=初始密码 npm run reset-password`，然后重启服务
+- 直接指定新密码：`node server.js --set-password 新密码`（至少 8 位），然后重启服务
 
 ## 日常使用
 
@@ -73,7 +76,7 @@ homepage/
 **关于数据保存**：Render 服务器自带的硬盘是临时的，重新部署、重启或休眠后会还原。`render.yaml` 给服务挂了一块 1GB 持久化硬盘（`/var/data`），成果数据、上传文件和后台密码都存在上面，不会丢。
 
 - 持久化硬盘需要付费实例（starter 起）。想用免费实例：删掉 `render.yaml` 里的 `disk` 段，把 `plan` 改成 `free`。这时线上后台的修改会在重启或休眠后丢失，只能在本地改好再 `git push`
-- 硬盘第一次启动时会从仓库的 `data/db.json` 复制初始数据。上线后以线上后台为准，仓库里的 `db.json` 不会再覆盖线上数据
+- 硬盘第一次启动时会从仓库的 `data/db.json` 复制初始数据；后续在本地往仓库 `data/db.json` 新增的成果，重新部署时也会自动增量合并进去，不会覆盖线上后台已有的修改
 - 仓库自带的 `uploads/seed/` 素材直接从代码目录读取，不占硬盘空间
 - 免费实例闲置 15 分钟会休眠，下次访问要等几十秒唤醒
 - 国内访问 `onrender.com` 域名可能不稳定，建议在 Render 的 Settings → Custom Domains 里绑定自己的域名

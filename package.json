@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "set-password": "node server.js --set-password"
+    "set-password": "node server.js --set-password",
+    "reset-password": "node server.js --reset-password"
   },
   "engines": {
     "node": ">=18"

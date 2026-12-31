@@ -4,3 +4,5 @@
 *.png binary
 *.webp binary
 *.mp4 binary
+*.pdf binary
+*.pptx binary

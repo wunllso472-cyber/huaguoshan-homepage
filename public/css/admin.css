@@ -292,6 +292,22 @@ textarea {
   padding: 11px;
 }
 
+.login-card .forgot {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.login-card .forgot summary {
+  cursor: pointer;
+  text-align: center;
+}
+
+.login-card .forgot p {
+  margin: 8px 0 0;
+}
+
 .login-card .back {
   display: block;
   margin-top: 18px;

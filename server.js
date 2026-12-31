@@ -8,6 +8,7 @@
  * 用法：
  *   node server.js                       启动（默认端口 8080，可用 PORT 环境变量修改）
  *   node server.js --set-password 新密码   设置/重置后台密码
+ *   node server.js --reset-password        把后台密码重置为初始密码（ADMIN_PASSWORD）
  */
 'use strict';
 
@@ -112,6 +113,9 @@ function setPassword(pwd) {
   return cfg;
 }
 
+// 初始密码只从环境变量读取，不写进仓库；首次启动和“重置密码”都会用它
+const INITIAL_PASSWORD = process.env.ADMIN_PASSWORD || '';
+
 let config = loadConfig();
 
 /* ------------------------------------------------------------------ 会话 */
@@ -181,6 +185,51 @@ function loadDb() {
   }
   db.profile ||= {};
   db.achievements ||= [];
+
+  // 持久化目录（如 Render /var/data）已有旧数据时，自动增量同步仓库新增或本地更新的成果，不覆盖线上较新的修改
+  if (DB_FILE !== SEED_DB_FILE && fs.existsSync(SEED_DB_FILE)) {
+    try {
+      const seed = JSON.parse(fs.readFileSync(SEED_DB_FILE, 'utf8'));
+      const known = new Set([...(Array.isArray(db.seededIds) ? db.seededIds : []), ...db.achievements.map((a) => a.id)]);
+      const seedList = Array.isArray(seed.achievements) ? seed.achievements : [];
+      const byId = new Map(db.achievements.map((a, idx) => [a.id, idx]));
+      let addedCount = 0;
+      let updatedCount = 0;
+      for (const s of seedList) {
+        if (!s?.id) continue;
+        if (byId.has(s.id)) {
+          const idx = byId.get(s.id);
+          const cur = db.achievements[idx];
+          if ((s.updatedAt || '') > (cur.updatedAt || '')) {
+            db.achievements[idx] = s;
+            updatedCount++;
+          }
+        } else if (!known.has(s.id)) {
+          db.achievements.push(s);
+          addedCount++;
+        }
+      }
+      const allSeedIds = seedList.map((a) => a?.id).filter(Boolean);
+      const nextSeeded = [...new Set([...known, ...allSeedIds])];
+      if (addedCount || updatedCount || !Array.isArray(db.seededIds) || nextSeeded.length !== db.seededIds.length) {
+        if (addedCount) {
+          const seedFeatured = new Map(seedList.map((a) => [a.id, Boolean(a.featured)]));
+          for (const a of db.achievements) {
+            if (seedFeatured.has(a.id) && (a.updatedAt || '') <= (seedList.find((x) => x.id === a.id)?.updatedAt || '')) {
+              a.featured = seedFeatured.get(a.id);
+            }
+          }
+        }
+        db.seededIds = nextSeeded;
+        saveDb();
+        if (addedCount || updatedCount) {
+          console.log(`已从仓库同步成果到 ${DB_FILE}：新增 ${addedCount} 条，更新 ${updatedCount} 条`);
+        }
+      }
+    } catch (e) {
+      console.warn('[提示] 同步仓库新增成果失败：', e.message);
+    }
+  }
 }
 
 function stamp() {
@@ -587,6 +636,16 @@ async function handle(req, res) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--reset-password')) {
+    if (!INITIAL_PASSWORD) {
+      console.error('没有设置 ADMIN_PASSWORD 环境变量，不知道初始密码是什么。');
+      process.exit(1);
+    }
+    setPassword(INITIAL_PASSWORD);
+    console.log('后台密码已重置为初始密码（ADMIN_PASSWORD），所有旧登录已失效。');
+    return;
+  }
+
   const i = args.indexOf('--set-password');
   if (i >= 0) {
     const pwd = args[i + 1];
@@ -599,10 +658,24 @@ function main() {
     return;
   }
 
+  // 忘记密码：设置 RESET_ADMIN_PASSWORD 为任意新值（如当天日期）后重启，密码会重置为初始密码。
+  // 同一个值只生效一次，所以忘记删掉这个变量也不会把之后改过的密码再冲掉；下次要重置就换个值。
+  const resetToken = process.env.RESET_ADMIN_PASSWORD;
+  if (resetToken && INITIAL_PASSWORD && config?.passwordHash && config.resetToken !== resetToken) {
+    config = setPassword(INITIAL_PASSWORD);
+    config.resetToken = resetToken;
+    saveConfig(config);
+    console.log('已按 RESET_ADMIN_PASSWORD 把后台密码重置为初始密码。');
+  }
+
   if (!config || !config.passwordHash) {
-    const pwd = process.env.ADMIN_PASSWORD || crypto.randomBytes(9).toString('base64url');
+    const pwd = INITIAL_PASSWORD || crypto.randomBytes(9).toString('base64url');
     config = setPassword(pwd);
-    if (!process.env.ADMIN_PASSWORD) {
+    if (resetToken) {
+      config.resetToken = resetToken;
+      saveConfig(config);
+    }
+    if (!INITIAL_PASSWORD) {
       console.log('\n========================================');
       console.log(' 首次启动，已生成后台密码：' + pwd);
       console.log(' 请登录 /admin 后在「设置」里修改。');

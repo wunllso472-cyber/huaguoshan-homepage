@@ -65,6 +65,354 @@
   },
   "achievements": [
     {
+      "id": "qiecuo-1227",
+      "title": "AI 切磋大会 · 岁末双片创作",
+      "date": "2026-12-27",
+      "category": "创作",
+      "award": "切磋大会参展作品",
+      "org": "WaytoAGI AI 切磋大会",
+      "summary": "岁末切磋大会带来的两支 AI 视频短片：一支是山川溪流间的治愈系漫游短片，一支是献给杭州陈家三代同堂的 2027 开年团圆聚会邀请函。",
+      "content": "12 月 27 日 AI 切磋大会现场带来的两支不同风格的 AI 短片，一支面向情绪疗愈，一支面向真实家庭聚会，把 AIGC 用进日常生活：\n\n- 《治愈系漫游短片》：清晨山谷溪流、森林光影与水面涟漪层层铺开，配以舒缓旁白——「生活的目标，是从容自在」，给年末奔波的人留一分钟松一口气的空隙\n- 《杭州陈家 2027 开年团圆聚会邀请函》：从「山高水长，根在桐庐祥园里」的家族根脉讲到西湖畔三代同堂的新年团圆宴，把传统文字请柬做成有故事、有配音、有家族温度的竖屏动画短片",
+      "tags": [
+        "WaytoAGI",
+        "AI 视频",
+        "AIGC",
+        "切磋大会"
+      ],
+      "cover": "/uploads/seed/qiecuo-1227/healing-ending.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/qiecuo-1227/healing-ending.jpg",
+          "caption": "治愈系短片：生活的目标，是从容自在"
+        },
+        {
+          "url": "/uploads/seed/qiecuo-1227/healing-poster.jpg",
+          "caption": "山谷溪流晨光"
+        },
+        {
+          "url": "/uploads/seed/qiecuo-1227/healing-starry.jpg",
+          "caption": "自然光影片段"
+        },
+        {
+          "url": "/uploads/seed/qiecuo-1227/reunion-poster.jpg",
+          "caption": "开年团圆邀请函：山高水长，根在桐庐祥园里"
+        },
+        {
+          "url": "/uploads/seed/qiecuo-1227/reunion-dinner.jpg",
+          "caption": "西湖畔三代同堂跨年团圆画面"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/uploads/seed/qiecuo-1227/healing.mp4",
+          "caption": "治愈系 AI 漫游短片",
+          "poster": "/uploads/seed/qiecuo-1227/healing-ending.jpg"
+        },
+        {
+          "url": "/uploads/seed/qiecuo-1227/reunion-2027.mp4",
+          "caption": "杭州陈家 2027 开年团圆聚会邀请函",
+          "poster": "/uploads/seed/qiecuo-1227/reunion-poster.jpg"
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "yaoanxin",
+      "title": "药安心 —— 独居老人桌面服药看护",
+      "date": "2026-12-23",
+      "category": "黑客松",
+      "award": "智能硬件赛道参赛作品",
+      "org": "面壁智能 × 松果元点 · 火种计划 S2（松果CAM 创意挑战赛）",
+      "summary": "放在独居老人桌上的松果CAM：新药拍一下识别并交家人确认，到点用家人的声音提醒，看着老人取药入口喝水，吃过了还会拦住防重复。",
+      "content": "很多人每天给父母打电话都要问一句「药吃了吗」，老人自己也常记不清。药安心用一台松果CAM 放在桌上，专注管好吃药这一件事——不替医生做决定，只替家人多看一眼：\n\n- 逐行认药核对：板上 NPU 先在 0.2–0.5 秒内框出药盒文字行，裁出药名与规格后由 MiniCPM-OCR 读取、OCR-Jev 逐行打分（低于 0.9 自动标红），经家人手机确认后才开始提醒\n- 家人原声提醒：录入 10 秒家人语音，由 VoxCPM2 合成「爸，早上该吃药了……」的自然提醒按时亮屏呼叫\n- 看着吃与防重复：端侧 NPU 每帧 5 毫秒追踪手部关键点，抓 8 个关键帧交 MiniCPM-V 4.7 判断取药、入口、喝水；吃完自动推送到家人手机看板，忘了又想重复吃时会主动拦住\n- 适老四键界面：老人只看屏幕上「认新药、我吃药了、聊一聊、录家人声音」四个大按钮，MiniCPM-o 4.5 与 MiniCPM5-15B 负责陪聊和回答「今天吃过药没有」\n\n六个端云模型各管一步，每一个模型的输出都直接决定下一步动作；摄像头仅在认药、吃药和聊天时开启，用完即关，兼顾独居守护与居家隐私。",
+      "tags": [
+        "AI 硬件",
+        "松果CAM",
+        "MiniCPM",
+        "端云协同",
+        "适老化"
+      ],
+      "cover": "/uploads/seed/yaoanxin/hw-kit.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/yaoanxin/hw-kit.jpg",
+          "caption": "松果CAM（PineaCam）端侧智能硬件套件"
+        },
+        {
+          "url": "/uploads/seed/yaoanxin/hw-unbox.jpg",
+          "caption": "松果CAM 主机与配件开箱"
+        },
+        {
+          "url": "/uploads/seed/yaoanxin/ui-home.jpg",
+          "caption": "老人端适老四键主界面"
+        },
+        {
+          "url": "/uploads/seed/yaoanxin/ui-remind.jpg",
+          "caption": "到点亮屏与家人原声提醒界面"
+        },
+        {
+          "url": "/uploads/seed/yaoanxin/dash-taken.jpg",
+          "caption": "家人手机端服药状态与近 7 天看板"
+        },
+        {
+          "url": "/uploads/seed/yaoanxin/demo-poster.jpg",
+          "caption": "90 秒演示视频封面"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/uploads/seed/yaoanxin/demo.mp4",
+          "caption": "药安心 90 秒完整演示",
+          "poster": "/uploads/seed/yaoanxin/demo-poster.jpg"
+        }
+      ],
+      "links": [
+        {
+          "label": "查看产品介绍长图",
+          "url": "/uploads/seed/yaoanxin/long-poster.png"
+        }
+      ],
+      "featured": true,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "sglang-plan",
+      "title": "夜值 NightDuty —— 本地值守 Agent 双赛方案",
+      "date": "2026-12-23",
+      "category": "项目",
+      "award": "双赛架构与评测方案",
+      "org": "Build on SGLang 黑客松 × 魔搭 AI 公开赛 2027",
+      "summary": "给夜间单人值班员用的本地多模态值守 Agent 设计：把刷屏工作群、系统通知与监控画面归并成少量事件卡，急事插队秒响，早上一键生成带证据链的交接班简报。",
+      "content": "围绕「Build on SGLang 黑客松」与「魔搭 AI 公开赛 2027（课题 5.1：低并发模型下的事件驱动 Personal Agent 框架与高频信号处理）」设计的「一个作品、两种交付」工程方案：底层是通用开源事件驱动框架，上层是夜间值班室应用。\n\n- 风暴合并：不调模型的规则闸门与时间窗相似度归并先行，把数百条重复刷屏消息收敛为几张事件卡，相比逐条推送预计减少 87%–95% Token 开销\n- 急事插队与对话不阻塞：结合 SGLang 优先级调度、前缀缓存与 JSON Schema 结构化输出，在消息风暴后台研判期间保证摄像头积水等急事秒级提醒、值班员提问首字延迟 P95 ≤ 2 秒\n- 一句话改规则，先预演再生效：自然语言修改值守策略后，先在当晚已收到的信号上并行重放预演，明确告知「会多响几次、少响几次」，确认后才生效\n- 自动交接班：按事件台账一键生成值班日志与交接班简报，每条记录都可点回原始消息或画面证据；全链路断网本地部署，守护值班室数据隐私。",
+      "tags": [
+        "SGLang",
+        "Agent",
+        "多模态",
+        "本地部署",
+        "魔搭社区"
+      ],
+      "cover": "/uploads/seed/sglang-plan/cover.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/sglang-plan/cover.jpg",
+          "caption": "双赛选题与规则对照总览"
+        },
+        {
+          "url": "/uploads/seed/sglang-plan/scene.jpg",
+          "caption": "夜间值班场景痛点与产品边界"
+        },
+        {
+          "url": "/uploads/seed/sglang-plan/features.jpg",
+          "caption": "四大核心功能与多模态信号源设计"
+        },
+        {
+          "url": "/uploads/seed/sglang-plan/arch.jpg",
+          "caption": "五步事件处理流水线与 SGLang 能力映射"
+        }
+      ],
+      "videos": [],
+      "links": [
+        {
+          "label": "阅读完整策划方案（PDF）",
+          "url": "/uploads/seed/sglang-plan/plan.pdf"
+        }
+      ],
+      "featured": false,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "chess-glasses",
+      "title": "象棋 AI 眼镜对弈辅助系统",
+      "date": "2026-12-13",
+      "category": "项目",
+      "award": "AI 硬件实践",
+      "org": "基于 Rokid Glasses 智能眼镜",
+      "summary": "戴着 Rokid Glasses 看一眼实体棋盘，第一视角直接抓拍识别楚河汉界上的棋子布局，联动电脑与手机端完成实时盘面分析。",
+      "content": "下实体中国象棋时，传统复盘或 AI 辅助需要手工在手机软件里一颗颗摆子，打断对弈体验。\n\n这套系统把 Rokid Glasses 作为第一视角感知端，让智能眼镜直接看懂实体棋盘：\n- 眼镜端免手抓拍：对弈过程中不用掏手机，低头一眼即可拍下完整棋盘与红黑棋子分布\n- 盘面与棋子视觉解析：针对斜视角、居家光照与木质棋子字样完成棋盘矫正与坐标识别，还原标准棋局\n- 多端协同推演：联动桌面端与手机端实时分析局势与走法建议，探索 AI 眼镜在传统棋类教学与实战复盘中的交互体验。",
+      "tags": [
+        "AI 眼镜",
+        "Rokid Glasses",
+        "计算机视觉",
+        "中国象棋"
+      ],
+      "cover": "/uploads/seed/chess-glasses/pov-1.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/chess-glasses/pov-1.jpg",
+          "caption": "Rokid Glasses 第一视角抓拍实体棋盘"
+        },
+        {
+          "url": "/uploads/seed/chess-glasses/pov-2.jpg",
+          "caption": "中局对弈盘面实时采集"
+        },
+        {
+          "url": "/uploads/seed/chess-glasses/pov-3.jpg",
+          "caption": "楚河汉界棋子细节视角"
+        },
+        {
+          "url": "/uploads/seed/chess-glasses/setup.jpg",
+          "caption": "智能眼镜与电脑、手机端协同联调现场"
+        }
+      ],
+      "videos": [],
+      "links": [],
+      "featured": false,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "qiyuan-robot",
+      "title": "启元人形机器人 · 格斗动作控制 Skill",
+      "date": "2026-12-12",
+      "category": "黑客松",
+      "award": "具身智能实战",
+      "org": "启元机器人开发者活动",
+      "summary": "基于《启元机器人开发者资料包》与千问办公快速构建人形机器人格斗动作 Skill，并在开发者大会展区实拍启元人形机器人连贯格斗动作控制演示。",
+      "content": "把大模型 Agent 工具链延伸到具身智能硬件的一次实战：用千问办公直接读取《启元机器人开发者资料包》里的接口规范、动作 ID 表和常见报错码，约 11 分钟完成启元机器人格斗动作 Skill 开发与离线自测，并在开发者大会现场实拍启元人形机器人动作控制演示。\n\n- 动作编排与指令分支：串联起势、出拳、侧身闪躲、低位下潜、弓步前冲与收势站定等连招，支持「出拳、防守、连招、必杀、陪练」等语音指令\n- 安全约束与完整交付：主动遵守官方室内模式安全限制并将动作设为全程可打断，产出 rpk 动作包、源码与部署脚本，9 个动作、5 个指令分支、3 轮连招共 15 项离线测试全部通过\n- 现场真机表现：从站姿切换到低位下潜再接弓步前冲，上下肢步伐协调连贯，重心切换稳定，一套动作打完直接稳稳收势站直。",
+      "tags": [
+        "具身智能",
+        "人形机器人",
+        "启元机器人",
+        "Skill",
+        "千问办公"
+      ],
+      "cover": "/uploads/seed/qiyuan-robot/combat-poster.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/qiyuan-robot/combat-poster.jpg",
+          "caption": "开发者大会展区：启元人形机器人格斗架势"
+        },
+        {
+          "url": "/uploads/seed/qiyuan-robot/stance.jpg",
+          "caption": "起势与步伐准备"
+        },
+        {
+          "url": "/uploads/seed/qiyuan-robot/lunge.jpg",
+          "caption": "低位下潜与重心切换瞬间"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/uploads/seed/qiyuan-robot/combat.mp4",
+          "caption": "开发者大会现场：启元人形机器人格斗动作演示",
+          "poster": "/uploads/seed/qiyuan-robot/combat-poster.jpg"
+        }
+      ],
+      "links": [],
+      "featured": false,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "hongqiao-expopilot",
+      "title": "2026 虹桥国际科技周黑客松 · ExpoPilot",
+      "date": "2026-12-05",
+      "category": "黑客松",
+      "award": "优胜奖",
+      "org": "2026 虹桥国际科技周黑客松组委会",
+      "summary": "独立组队「花果山」，携作品《ExpoPilot 展会领航 Agent》在 2026 虹桥国际科技周黑客松中荣获优胜奖。",
+      "content": "2026 虹桥国际科技周黑客松（Hongqiao Tech Week Hackathon）由去探索、魔搭社区 ModelScope、OpenBuild、Datawhale、山海熹微 AI 公益社区等联合主办，商汤小浣熊与 OpenDev 支持。\n\n以「花果山」战队参赛，针对大型科技展会议程密集、展区庞杂、观众逛展缺少动线指引的痛点，打造《ExpoPilot 展会领航 Agent》，将展商信息、主题论坛与个性化逛展路线整合为可即时问答的展会领航助手，获大赛优胜奖（Excellence Award）。",
+      "tags": [
+        "Agent",
+        "黑客松获奖",
+        "魔搭社区",
+        "智能导览"
+      ],
+      "cover": "/uploads/seed/hongqiao-expopilot/cert-award.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/hongqiao-expopilot/cert-award.jpg",
+          "caption": "2026 虹桥国际科技周黑客松 · 优胜奖荣誉证书"
+        },
+        {
+          "url": "/uploads/seed/hongqiao-expopilot/cert-entry.jpg",
+          "caption": "大赛官方参赛证明"
+        }
+      ],
+      "videos": [],
+      "links": [],
+      "featured": true,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
+      "id": "rokid-neck",
+      "title": "颈椎拯救者（抬头见喜）",
+      "date": "2026-11-21",
+      "category": "黑客松",
+      "award": "AR 游戏赛道决赛作品",
+      "org": "Rokid 黑客松 · 上海站",
+      "summary": "基于肩颈五维理论的 Rokid Glasses 护颈游戏：把烟花放到天上，头就是手柄，跟着火箭慢慢抬头停稳 3 秒绽放烟花，让肩颈从屏幕的受害者变成受益者。",
+      "content": "手机和电脑屏幕都在视线下方，越刷头越低；而居家颈椎操单调枯燥，不依从率高达 70%。颈椎拯救者反过来利用 AI 眼镜「画面就在眼前、且能感知头部方向」的特点，把护颈动作做成两分钟一局的夜空放烟花游戏：\n\n- 头就是手柄，全程免手：用 Rokid Glasses 头部姿态传感器把 9 朵烟花锚定在抬头 12°–22°、左右 15°–40° 的虚拟夜空里，轻点镜腿确认、快速摇头两下即可退出\n- 只奖励慢和稳：依据解剖学、运动生理、生物力学、康复科学与本体感觉「肩颈五维理论」设计判定，视线以每秒约 8° 跟住火箭、到顶停稳 3 秒才评为「完美」；转头太快立刻提醒并打断连击；够不到时自动放低高度\n- 心愿烟花与肩部跟练：开局语音说出心愿由大模型提炼关键词写上夜空，放满 9 朵后再跟练 30 秒耸肩、向后画圈与扩胸\n- 激励习惯而非强度：喜气值、从「低头族」到「抬头大师」的 7 级称号、12 枚勋章与每日挑战，鼓励每天多次抬头\n\n纯逻辑判定引擎与硬件层解耦，在 Node 虚拟眼镜模拟器中跑通手抖、僵硬、陀螺漂移等 39 种玩家场景与 83 项自动化测试，并在上海站现场完成 Rokid Glasses 真机第一视角实拍演示。",
+      "tags": [
+        "AI 眼镜",
+        "Rokid Glasses",
+        "AR 游戏",
+        "运动健康",
+        "语音交互"
+      ],
+      "cover": "/uploads/seed/rokid-neck/stage-hud.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/rokid-neck/stage-hud.jpg",
+          "caption": "上海站路演现场：眼镜内点亮 9/9 朵烟花，解锁「天空画家」称号"
+        },
+        {
+          "url": "/uploads/seed/rokid-neck/exercise-hud.jpg",
+          "caption": "眼镜内实拍：30 秒肩部环绕跟练引导"
+        },
+        {
+          "url": "/uploads/seed/rokid-neck/sky-hud.jpg",
+          "caption": "抬头仰望夜空烟花视角"
+        },
+        {
+          "url": "/uploads/seed/rokid-neck/team-photo.jpg",
+          "caption": "Rokid 黑客松上海站选手聚餐合影"
+        },
+        {
+          "url": "/uploads/seed/rokid-neck/pitch-poster.jpg",
+          "caption": "产品路演视频首页"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/uploads/seed/rokid-neck/pitch.mp4",
+          "caption": "48 秒产品路演速览",
+          "poster": "/uploads/seed/rokid-neck/pitch-poster.jpg"
+        },
+        {
+          "url": "/uploads/seed/rokid-neck/live-demo.mp4",
+          "caption": "Rokid Glasses 第一视角真机完整试玩",
+          "poster": "/uploads/seed/rokid-neck/stage-hud.jpg"
+        }
+      ],
+      "links": [
+        {
+          "label": "查看作品策划案（PDF）",
+          "url": "/uploads/seed/rokid-neck/plan.pdf"
+        },
+        {
+          "label": "下载路演幻灯片（PPTX）",
+          "url": "/uploads/seed/rokid-neck/pitch.pptx"
+        }
+      ],
+      "featured": true,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
+    },
+    {
       "id": "difangzhi",
       "title": "行走的地方志",
       "date": "2026-11-05",
@@ -155,6 +503,34 @@
       "visible": true,
       "createdAt": "2026-11-09T00:00:00.000Z",
       "updatedAt": "2026-11-09T08:20:15.596Z"
+    },
+    {
+      "id": "waytoagi-camp7",
+      "title": "WaytoAGI 第七期 · AI 硬件基础训练营",
+      "date": "2026-10-28",
+      "category": "荣誉认证",
+      "award": "结业证书",
+      "org": "WaytoAGI「通往AGI之路」社区",
+      "summary": "系统完成两个半月 AI 硬件基础训练营课程学习并通过结业考核（证书编号 WTA10018602868），由此开启密集的智能硬件黑客松实战。",
+      "content": "2026 年 8 月 15 日至 10 月 28 日参加「通往AGI之路」社区主办的 AI 训练营第七期「AI 硬件基础训练营」，系统性完成课程学习并通过考核获颁结业证书。\n\n这次训练营打通了从开发板、传感器到端云大模型联调的硬件动手能力，随后两个月里接连把涂鸦 T5AI 圆屏徽章、Rokid AI 眼镜、启元人形机器人和松果CAM 做成了能直接跑在真机上的作品。",
+      "tags": [
+        "WaytoAGI",
+        "AI 硬件",
+        "结业认证"
+      ],
+      "cover": "/uploads/seed/waytoagi-camp7/cert.jpg",
+      "images": [
+        {
+          "url": "/uploads/seed/waytoagi-camp7/cert.jpg",
+          "caption": "AI 硬件基础训练营结业证书"
+        }
+      ],
+      "videos": [],
+      "links": [],
+      "featured": false,
+      "visible": true,
+      "createdAt": "2026-12-31T08:00:00.000Z",
+      "updatedAt": "2026-12-31T08:00:00.000Z"
     },
     {
       "id": "yigao-qifa",
@@ -268,7 +644,7 @@
       ],
       "videos": [],
       "links": [],
-      "featured": true,
+      "featured": false,
       "visible": true,
       "createdAt": "2026-11-09T00:00:00.000Z",
       "updatedAt": "2026-11-09T00:00:00.000Z"

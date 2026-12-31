@@ -22,6 +22,10 @@
       </label>
       <p class="form-error" id="login-error" role="alert"></p>
       <button class="btn primary" type="submit">登录</button>
+      <details class="forgot">
+        <summary>忘记密码？</summary>
+        <p>可以把密码重置为初始密码：在 Render 服务的 Environment 里添加变量 <code>RESET_ADMIN_PASSWORD</code>，值随便填一个新的（如今天的日期），保存后服务会重启，之后用初始密码登录。本地运行时执行 <code>npm run reset-password</code>。</p>
+      </details>
       <a class="back" href="/">返回主页</a>
     </form>
   </div>
